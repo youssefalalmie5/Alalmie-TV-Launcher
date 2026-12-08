@@ -15,7 +15,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 
 class MainActivity : Activity() {
-    private val background = Color.rgb(9, 11, 16)
+    private val screenBackground = Color.rgb(9, 11, 16)
     private val gold = Color.rgb(214, 173, 85)
     private val card = Color.rgb(24, 28, 38)
     private lateinit var appGrid: GridLayout
@@ -38,7 +38,7 @@ class MainActivity : Activity() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(34), dp(24), dp(34), dp(18))
-            setBackgroundColor(background)
+            setBackgroundColor(screenBackground)
         }
 
         val header = LinearLayout(this).apply {
