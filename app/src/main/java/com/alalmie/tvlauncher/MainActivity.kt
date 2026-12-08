@@ -204,12 +204,13 @@ class MainActivity : Activity() {
     private fun loadApps() {
         appsRow.removeAllViews()
         val pm = packageManager
-        val leanback = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
-        val tvApps = pm.queryIntentActivities(leanback, 0)
-        val allApps = if (tvApps.isNotEmpty()) tvApps else pm.queryIntentActivities(
-            Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0
-        )
-        val unique = allApps
+        // Combine Android TV apps and regular Android launcher apps.
+        // Do not prefer Leanback results exclusively: that hides phone-style apps.
+        val tvIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
+        val mobileIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        val tvApps = pm.queryIntentActivities(tvIntent, 0)
+        val mobileApps = pm.queryIntentActivities(mobileIntent, 0)
+        val unique = (tvApps + mobileApps)
             .filter { it.activityInfo.packageName != packageName }
             .distinctBy { it.activityInfo.packageName }
             .sortedBy { it.loadLabel(pm).toString().lowercase() }
